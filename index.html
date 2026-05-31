@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF BOOSTER // RETRO EDITION</title>
+    <style>
+        /* Reset e Configurações Básicas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+            user-select: none;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #33ff33;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de linhas de varredura CRT (Retrô) */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999;
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* Container Principal (Estilo Console Portátil) */
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: #111;
+            border: 4px double #33ff33;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(51, 255, 51, 0.3);
+        }
+
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed #33ff33;
+            padding-bottom: 15px;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px #33ff33;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.8rem;
+            color: #ff00ff;
+            text-shadow: 0 0 3px #ff00ff;
+        }
+
+        /* Status Panel */
+        .status-panel {
+            background-color: #050505;
+            border: 1px solid #33ff33;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .status-value {
+            color: #ffff00;
+        }
+
+        /* Formulário e Opções */
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            color: #33ff33;
+        }
+
+        /* Custom Radio/Checkbox Retrô */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option-card {
+            position: relative;
+        }
+
+        .option-card input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .option-label {
+            display: block;
+            padding: 10px;
+            text-align: center;
+            background-color: #1a1a1a;
+            border: 1px solid #33ff33;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .option-card input:checked + .option-label {
+            background-color: #33ff33;
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 0 8px #33ff33;
+        }
+
+        /* Switch Único */
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1a1a1a;
+            padding: 10px;
+            border: 1px solid #33ff33;
+            margin-bottom: 10px;
+        }
+
+        .switch-row input[type="checkbox"] {
+            accent-color: #33ff33;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Botão de Ação */
+        .btn-boost {
+            width: 100%;
+            background-color: #ff00ff;
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 10px #ff00ff;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-boost:active {
+            transform: scale(0.98);
+            background-color: #33ff33;
+            color: #000;
+            box-shadow: 0 0 15px #33ff33;
+            border-color: #000;
+        }
+
+        /* Console de Saída (Log) */
+        .terminal-log {
+            margin-top: 20px;
+            background-color: #000;
+            border: 1px dashed #ff00ff;
+            padding: 10px;
+            height: 100px;
+            overflow-y: auto;
+            font-size: 0.75rem;
+            color: #00ffcc;
+        }
+
+        .log-line {
+            margin-bottom: 4px;
+        }
+
+        /* Responsividade para telas muito pequenas */
+        @media (max-width: 360px) {
+            header h1 { font-size: 1.3rem; }
+            .option-label { font-size: 0.75rem; }
+            .btn-boost { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>FF BOOSTER v1.0</h1>
+            <p>>_ OTIMIZADOR RETRO_ SYSTEM</p>
+        </header>
+
+        <div class="status-panel">
+            <div class="status-row">
+                <span>SISTEMA:</span>
+                <span class="status-value">ANDROID/IOS READY</span>
+            </div>
+            <div class="status-row">
+                <span>RAM DISPONÍVEL:</span>
+                <span class="status-value" id="ram-val">42%</span>
+            </div>
+            <div class="status-row">
+                <span>STATUS DO PING:</span>
+                <span class="status-value" style="color: #33ff33;">22ms</span>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <span class="control-label">1. Modo de Vídeo:</span>
+            <div class="options-grid">
+                <div class="option-card">
+                    <input type="radio" id="g1" name="graphics" checked>
+                    <label for="g1" class="option-label">Batata (FPS)</label>
+                </div>
+                <div class="option-card">
+                    <input type="radio" id="g2" name="graphics">
+                    <label for="g2" class="option-label">Suave</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <span class="control-label">2. Tweaks de Sistema:</span>
+            
+            <div class="switch-row">
+                <label for="t1">Limpar Memória Cache</label>
+                <input type="checkbox" id="t1" checked>
+            </div>
+
+            <div class="switch-row">
+                <label for="t2">Otimizar Sensibilidade</label>
+                <input type="checkbox" id="t2">
+            </div>
+
+            <div class="switch-row">
+                <label for="t3">Forçar 60 FPS</label>
+                <input type="checkbox" id="t3" checked>
+            </div>
+        </div>
+
+        <button class="btn-boost" id="boost-trigger">INICIAR OTIMIZAÇÃO</button>
+
+        <div class="terminal-log" id="terminal">
+            <div class="log-line">> Aguardando comando...</div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica simples de simulação interativa
+        const button = document.getElementById('boost-trigger');
+        const terminal = document.getElementById('terminal');
+        const ramVal = document.getElementById('ram-val');
+
+        const logs = [
+            "> Verificando arquivos de configuração...",
+            "> Limpando caches inúteis do Free Fire...",
+            "> Otimizando alocação de memória RAM...",
+            "> Ajustando buffer de rede para menor Latência...",
+            "> Estabilizando taxa de quadros (FPS)...",
+            "> PROCESSO CONCLUÍDO! Jogo pronto para rodar."
+        ];
+
+        button.addEventListener('click', () => {
+            terminal.innerHTML = ""; // Limpa o console
+            button.disabled = true;
+            button.innerText = "OTIMIZANDO...";
+            
+            let i = 0;
+            function printLog() {
+                if (i < logs.length) {
+                    const line = document.createElement('div');
+                    line.className = 'log-line';
+                    line.innerText = logs[i];
+                    terminal.appendChild(line);
+                    terminal.scrollTop = terminal.scrollHeight; // Auto-scroll
+                    i++;
+                    setTimeout(printLog, 600); // Velocidade do efeito de digitação do log
+                } else {
+                    button.disabled = false;
+                    button.innerText = "SISTEMA OTIMIZADO!";
+                    ramVal.innerText = "89% LIVRE";
+                    ramVal.style.color = "#33ff33";
+                    setTimeout(() => {
+                        button.innerText = "INICIAR OTIMIZAÇÃO";
+                    }, 3000);
+                }
+            }
+            printLog();
+        });
+    </script>
+</body>
+</html>
